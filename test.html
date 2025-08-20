@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Web Search Engine</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input { width: 100%; padding: 8px; margin-bottom: 10px; font-size: 16px; }
+    .result { border: 1px solid #ddd; padding: 10px; margin-bottom: 8px; border-radius: 5px; }
+    .title { font-weight: bold; color: blue; }
+    .desc { color: #555; }
+  </style>
+</head>
+<body>
+
+<h2>Mini Web Search</h2>
+<input type="text" id="searchBox" placeholder="Type and press Enter..." />
+
+<div id="results"></div>
+
+<script>
+  const searchBox = document.getElementById("searchBox");
+  const resultsDiv = document.getElementById("results");
+
+  async function searchWeb(query) {
+    resultsDiv.innerHTML = "<p>Loading...</p>";
+    try {
+      const url = `https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_redirect=1&no_html=1`;
+      const res = await fetch(url);
+      const data = await res.json();
+
+      resultsDiv.innerHTML = "";
+
+      if (!data.RelatedTopics || data.RelatedTopics.length === 0) {
+        resultsDiv.innerHTML = "<p>No results found.</p>";
+        return;
+      }
+
+      data.RelatedTopics.forEach(item => {
+        if (item.Text && item.FirstURL) {
+          const div = document.createElement("div");
+          div.className = "result";
+          div.innerHTML = `<a href="${item.FirstURL}" target="_blank" class="title">${item.Text}</a>`;
+          resultsDiv.appendChild(div);
+        }
+      });
+
+    } catch (err) {
+      resultsDiv.innerHTML = "<p>Error fetching results.</p>";
+      console.error(err);
+    }
+  }
+
+  searchBox.addEventListener("keypress", e => {
+    if (e.key === "Enter") {
+      searchWeb(searchBox.value);
+    }
+  });
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Google Search Engine</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input { width: 80%; padding: 8px; font-size: 16px; }
+    button { padding: 8px 12px; font-size: 16px; }
+    .result { margin: 10px 0; padding: 10px; border-bottom: 1px solid #ddd; }
+    .title { font-size: 18px; font-weight: bold; color: blue; text-decoration: none; }
+    .desc { font-size: 14px; color: #555; }
+  </style>
+</head>
+<body>
+
+<h2>Google Search Engine</h2>
+<input type="text" id="searchBox" placeholder="Type something...">
+<button onclick="searchGoogle()">Search</button>
+
+<div id="results"></div>
+
+<script>
+const API_KEY = "YOUR_GOOGLE_API_KEY"; // Replace with your Google API key
+const SEARCH_ENGINE_ID = "YOUR_SEARCH_ENGINE_ID"; // Replace with your Search Engine ID
+
+async function searchGoogle() {
+  const query = document.getElementById("searchBox").value.trim();
+  if (!query) return;
+
+  const url = `https://www.googleapis.com/customsearch/v1?key=${API_KEY}&cx=${SEARCH_ENGINE_ID}&q=${encodeURIComponent(query)}`;
+
+  document.getElementById("results").innerHTML = "<p>Loading...</p>";
+
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+
+    if (!data.items) {
+      document.getElementById("results").innerHTML = "<p>No results found.</p>";
+      return;
+    }
+
+    let html = "";
+    data.items.forEach(item => {
+      html += `
+        <div class="result">
+          <a class="title" href="${item.link}" target="_blank">${item.title}</a>
+          <div class="desc">${item.snippet}</div>
+        </div>
+      `;
+    });
+    document.getElementById("results").innerHTML = html;
+
+  } catch (error) {
+    console.error(error);
+    document.getElementById("results").innerHTML = "<p>Error fetching results.</p>";
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinnacle Academy - Excellence in Education</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --dark: #111827;
+            --light: #f3f4f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary) !important;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 600;
+            margin: 0 15px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section with Video Background */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translateX(-50%) translateY(-50%);
+            z-index: -1;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.8), rgba(59, 130, 246, 0.6));
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            position: relative;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .btn-hero {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            background: var(--accent);
+            color: white;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(245, 158, 11, 0.4);
+            color: white;
+        }
+
+        /* Animated Stats */
+        .stats-section {
+            background: var(--primary);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .stat-card {
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* About Section with Parallax */
+        .about-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://picsum.photos/seed/school-campus/1920/1080.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 100px 0;
+            color: white;
+            position: relative;
+        }
+
+        .about-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 5px;
+            background: var(--accent);
+        }
+
+        /* Programs Section */
+        .programs-section {
+            padding: 100px 0;
+            background: #f8fafc;
+            position: relative;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+        }
+
+        .program-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .program-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.7));
+        }
+
+        .program-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .program-content {
+            padding: 30px;
+        }
+
+        .program-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* Faculty Section */
+        .faculty-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faculty-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://picsum.photos/seed/pattern/1920/1080.jpg');
+            background-size: cover;
+            opacity: 0.05;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            from { background-position: 0 0; }
+            to { background-position: 100% 100%; }
+        }
+
+        .faculty-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .faculty-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .faculty-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 4px solid var(--accent);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .faculty-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Events Timeline */
+        .events-section {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 45%;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-date {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(30, 58, 138, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 100px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://picsum.photos/seed/contact-bg/1920/1080.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--accent);
+            color: white;
+            box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.25);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+            
+            .timeline-date {
+                left: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-graduation-cap"></i>
+                Pinnacle Academy
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faculty">Faculty</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Video Background -->
+    <section id="home" class="hero-section">
+        <video autoplay muted loop class="video-background">
+            <source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to paysannat G .</h1>
+            <p class="hero-subtitle">Shaping Tomorrow's Leaders Through Excellence in Education</p>
+            <a href="#about" class="btn-hero">Explore Our World</a>
+        </div>
+    </section>
+
+    <!-- Animated Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <div class="stat-card fade-in">
+                        <span class="stat-number" data-target="1500">0</span>
+                        <div class="stat-label">Students Enrolled</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card fade-in">
+                        <span class="stat-number" data-target="120">0</span>
+                        <div class="stat-label">Expert Faculty</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card fade-in">
+                        <span class="stat-number" data-target="35">0</span>
+                        <div class="stat-label">Years of Excellence</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card fade-in">
+                        <span class="stat-number" data-target="98">0</span>
+                        <div class="stat-label">% Success Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="about-content fade-in">
+                        <h2 class="section-title">About Pinnacle Academy</h2>
+                        <p class="lead">Where Excellence Meets Innovation</p>
+                        <p>Founded in 1989, Pinnacle Academy has been at the forefront of educational excellence, nurturing young minds and preparing them for the challenges of tomorrow. Our state-of-the-art facilities, innovative curriculum, and dedicated faculty create an environment where students thrive.</p>
+                        <p>We believe in holistic education that goes beyond academics. Our students develop critical thinking skills, creativity, leadership qualities, and a strong sense of social responsibility.</p>
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-warning me-3"></i>
+                                    <span>World-Class Curriculum</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-warning me-3"></i>
+                                    <span>Advanced Technology</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-warning me-3"></i>
+                                    <span>Global Perspective</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-warning me-3"></i>
+                                    <span>Individual Attention</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="position-relative fade-in">
+                        <img src="https://picsum.photos/seed/school-building/600/400.jpg" class="img-fluid rounded-3 shadow-lg" alt="School Building">
+                        <div class="position-absolute bottom-0 end-0 p-3">
+                            <img src="https://picsum.photos/seed/students/200/200.jpg" class="rounded-circle border-4 border-white shadow" alt="Students" width="150">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="programs-section">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="section-title">Academic Programs</h2>
+                <p class="lead">Comprehensive Education for Every Stage</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="program-card">
+                        <div class="program-image" style="background-image: url('https://picsum.photos/seed/elementary/400/250.jpg')">
+                            <span class="program-badge">K-5</span>
+                        </div>
+                        <div class="program-content">
+                            <div class="program-icon">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            <h4>Elementary School</h4>
+                            <p>Building strong foundations through play-based learning and core academics. Our elementary program focuses on developing curiosity, creativity, and critical thinking skills.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Interactive Learning</li>
+                                <li><i class="fas fa-check text-success me-2"></i>STEM Integration</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Arts & Music</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="program-card">
+                        <div class="program-image" style="background-image: url('https://picsum.photos/seed/middle/400/250.jpg')">
+                            <span class="program-badge">6-8</span>
+                        </div>
+                        <div class="program-content">
+                            <div class="program-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h4>Middle School</h4>
+                            <p>Guiding students through transitional years with a balanced curriculum that challenges and supports. We focus on developing independence and leadership skills.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Advanced Academics</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Sports & Athletics</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Clubs & Activities</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="program-card">
+                        <div class="program-image" style="background-image: url('https://picsum.photos/seed/high/400/250.jpg')">
+                            <span class="program-badge">9-12</span>
+                        </div>
+                        <div class="program-content">
+                            <div class="program-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h4>High School</h4>
+                            <p>Preparing students for college and career success with rigorous academics, AP courses, and specialized programs. Our graduates are ready for global challenges.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>AP & Honors Courses</li>
+                                <li><i class="fas fa-check text-success me-2"></i>College Counseling</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Internship Programs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section id="faculty" class="faculty-section">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="section-title">Meet Our Faculty</h2>
+                <p class="lead">Dedicated Educators, Inspiring Mentors</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6 fade-in">
+                    <div class="faculty-card">
+                        <div class="faculty-image">
+                            <img src="https://picsum.photos/seed/principal/200/200.jpg" alt="Principal">
+                        </div>
+                        <h5>Dr. Sarah Williams</h5>
+                        <p class="text-warning">Principal</p>
+                        <p>PhD in Educational Leadership<br>25 years experience</p>
+                        <div class="mt-3">
+                            <a href="#" class="text-white me-3"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-white"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 fade-in">
+                    <div class="faculty-card">
+                        <div class="faculty-image">
+                            <img src="https://picsum.photos/seed/math/200/200.jpg" alt="Math Teacher">
+                        </div>
+                        <h5>Prof. James Chen</h5>
+                        <p class="text-warning">Mathematics Head</p>
+                        <p>MS in Applied Mathematics<br>MIT Graduate</p>
+                        <div class="mt-3">
+                            <a href="#" class="text-white me-3"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-white"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 fade-in">
+                    <div class="faculty-card">
+                        <div class="faculty-image">
+                            <img src="https://picsum.photos/seed/science/200/200.jpg" alt="Science Teacher">
+                        </div>
+                        <h5>Dr. Emily Rodriguez</h5>
+                        <p class="text-warning">Science Coordinator</p>
+                        <p>PhD in Biochemistry<br>Research Scientist</p>
+                        <div class="mt-3">
+                            <a href="#" class="text-white me-3"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-white"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 fade-in">
+                    <div class="faculty-card">
+                        <div class="faculty-image">
+                            <img src="https://picsum.photos/seed/arts/200/200.jpg" alt="Arts Teacher">
+                        </div>
+                        <h5>Mr. David Thompson</h5>
+                        <p class="text-warning">Arts Director</p>
+                        <p>MFA in Fine Arts<br>Exhibited Artist</p>
+                        <div class="mt-3">
+                            <a href="#" class="text-white me-3"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-white"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Timeline -->
+    <section id="events" class="events-section">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="section-title">Upcoming Events</h2>
+                <p class="lead">Stay Connected with Our Community</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-date">Dec 15</div>
+                    <div class="timeline-content">
+                        <h4>Annual Science Fair</h4>
+                        <p>Showcase of innovative student projects and scientific discoveries. Open to parents and community members.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-primary me-2"><i class="fas fa-clock"></i> 9:00 AM</span>
+                            <span class="badge bg-info"><i class="fas fa-map-marker-alt"></i> Auditorium</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-date">Dec 20</div>
+                    <div class="timeline-content">
+                        <h4>Winter Concert</h4>
+                        <p>Musical performances by our talented students featuring choir, band, and orchestra. Holiday celebration for all.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-primary me-2"><i class="fas fa-clock"></i> 6:00 PM</span>
+                            <span class="badge bg-info"><i class="fas fa-map-marker-alt"></i> Gymnasium</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-date">Jan 5</div>
+                    <div class="timeline-content">
+                        <h4>Parent-Teacher Conference</h4>
+                        <p>Opportunity for parents to meet with teachers and discuss student progress and academic goals for the new year.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-primary me-2"><i class="fas fa-clock"></i> 3:00 PM</span>
+                            <span class="badge bg-info"><i class="fas fa-map-marker-alt"></i> Classrooms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="section-title">Campus Life</h2>
+                <p class="lead">A Glimpse into Our Vibrant Community</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <img src="https://picsum.photos/seed/campus1/400/300.jpg" alt="Campus">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus fa-3x"></i>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://picsum.photos/seed/classroom/400/300.jpg" alt="Classroom">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus fa-3x"></i>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://picsum.photos/seed/library/400/300.jpg" alt="Library">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus fa-3x"></i>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://picsum.photos/seed/sports/400/300.jpg" alt="Sports">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus fa-3x"></i>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://picsum.photos/seed/laboratory/400/300.jpg" alt="Laboratory">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus fa-3x"></i>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://picsum.photos/seed/cafeteria/400/300.jpg" alt="Cafeteria">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus fa-3x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form fade-in">
+                        <h2 class="section-title text-white">Get In Touch</h2>
+                        <p class="lead mb-4">We'd love to hear from you</p>
+                        <form id="contactForm" method="">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" class="form-control" placeholder="Your Name" name="name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="email" class="form-control" placeholder="Your Email" name="email" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="tel" class="form-control" placeholder="Phone Number" name="Phone">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <select class="form-select" name="opt">
+                                        <option selected>Select Interest</option>
+                                        <option>Admission Inquiry</option>
+                                        <option>General Information</option>
+                                        <option>Partnership</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="5" placeholder="Your Message" name="text" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-warning btn-lg w-100" name="submit">Send Message</button>
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3986.478948536749!2d30.782040873735248!3d-2.3443570376953704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19c4dc3762c4febb%3A0xfbd46e2b8b819382!2sPaysannat%20G%20Secondary%20School!5e0!3m2!1sen!2srw!4v1755191346382!5m2!1sen!2srw" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</body>
+</html>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Open my Instagram">
+  Follow me on Instagram
+</a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4><i class="fas fa-graduation-cap text-warning"></i> Pinnacle Academy</h4>
+                    <p>Excellence in education since 1989. Preparing students for a lifetime of success and leadership.</p>
+                    <div class="social-links mt-3">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">Admissions</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Academic Calendar</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Parent Portal</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Student Resources</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Career Opportunities</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <p><i class="fas fa-map-marker-alt text-warning me-2"></i> 123 Excellence Boulevard, Education City</p>
+                    <p><i class="fas fa-phone text-warning me-2"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope text-warning me-2"></i> info@pinnacleacademy.edu</p>
+                    <p><i class="fas fa-clock text-warning me-2"></i> Mon-Fri: 8:00 AM - 4:00 PM</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 Pinnacle Academy. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Counter animation
+        const counters = document.querySelectorAll('.stat-number');
+        const speed = 200;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Trigger counter animation for stats
+                    if (entry.target.classList.contains('stat-card')) {
+                        animateCounters();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('send', function(e) {
+            e.preventDefault();
+            
+            // Create success message
+            const successMessage = document.createElement('div');
+            successMessage.className = 'alert alert-success mt-3';
+            successMessage.innerHTML = '<i class="fas fa-check-circle me-2"></i>Thank you for your message! We will get back to you soon.';
+            
+            // Insert message after form
+            this.appendChild(successMessage);
+            
+            // Reset form
+            this.reset();
+            
+            // Remove message after 5 seconds
+            setTimeout(() => {
+                successMessage.remove();
+            }, 5000);
+        });
+
+        // Parallax effect for about section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const aboutSection = document.querySelector('.about-section');
+            if (aboutSection) {
+                aboutSection.style.backgroundPositionY = -(scrolled * 0.5) + 'px';
+            }
+        });
+
+        // Gallery lightbox effect (simplified)
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const img = this.querySelector('img');
+                const lightbox = document.createElement('div');
+                lightbox.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.9);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 9999;
+                    cursor: pointer;
+                `;
+                
+                const lightboxImg = document.createElement('img');
+                lightboxImg.src = img.src;
+                lightboxImg.style.cssText = `
+                    max-width: 90%;
+                    max-height: 90%;
+                    border-radius: 10px;
+                `;
+                
+                lightbox.appendChild(lightboxImg);
+                document.body.appendChild(lightbox);
+                
+                lightbox.addEventListener('click', () => {
+                    lightbox.remove();
+                });
+            });
+        });
+    </script>
+

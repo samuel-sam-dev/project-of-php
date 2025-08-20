@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduPower - Learn Smarter</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+    /* Animated Gradient Background */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+    .animated-bg {
+      background: linear-gradient(270deg, #0066ff, #00ccff, #ff66cc, #ffcc00);
+      background-size: 800% 800%;
+      animation: gradientMove 15s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+    @keyframes gradientMove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* Navbar Styles */
+    .navbar {
+      background-color: rgba(0,0,0,0.8);
+      backdrop-filter: blur(8px);
+    }
+    .navbar-brand {
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    .nav-link {
+      color: white !important;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover {
+      color: #00ffcc !important;
+    }
+
+    /* Hero Section */
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-top: 1rem;
+    }
+    .btn-custom {
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background-color: #00ffcc;
+      border: none;
+      color: black;
+    }
+    .btn-primary:hover {
+      background-color: #00cc99;
+    }
+
+    /* Section Styles */
+    section {
+      padding: 80px 0;
+    }
+    .course-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .course-card:hover {
+      transform: translateY(-8px);
+    }
+    .course-icon {
+      font-size: 3rem;
+      color: #0066ff;
+      margin-bottom: 15px;
+    }
+    footer {
+      background: black;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">EduPower</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="#login">Login</a></li>
+      </ul>
+    </div>
+  </div>
+
+
+<!-- Hero Section -->
+<section id="hero" class="animated-bg hero animate__animated animate__fadeIn">
+  <div class="container">
+    <h1>Learn. Grow. Succeed.</h1>
+    <p>Empower your mind with the best online learning platform.</p>
+    <a href="#courses" class="btn btn-primary btn-custom mt-3">Get Started</a>
+  </div>
+</section>
+
+<!-- Courses -->
+<section id="courses">
+  <div class="container">
+    <h2 class="text-center mb-5 fw-bold">Our Courses</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="course-card animate__animated animate__fadeInUp">
+          <i class="bi bi-code-slash course-icon"></i>
+          <h4>Web Development</h4>
+          <p>Master HTML, CSS, JS and frameworks to create stunning websites.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="course-card animate__animated animate__fadeInUp" style="animation-delay:0.2s;">
+          <i class="bi bi-calculator course-icon"></i>
+          <h4>Mathematics</h4>
+          <p>Understand math concepts from basics to advanced levels.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="course-card animate__animated animate__fadeInUp" style="animation-delay:0.4s;">
+          <i class="bi bi-translate course-icon"></i>
+          <h4>Languages</h4>
+          <p>Learn foreign languages with fun and engaging lessons.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="bg-light">
+  <div class="container text-center">
+    <h2>About Us</h2>
+    <p>We provide high-quality online courses for learners around the globe, empowering you to achieve your dreams.</p>
+  </div>
+</section>
+
+<!-- Blog -->
+<section id="blog">
+  <div class="container">
+    <h2 class="text-center mb-4">Latest Articles</h2>
+    <p class="text-center">Coming soon: our blog section will have tips, tricks, and study guides!</p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-light">
+  <div class="container">
+    <h2 class="text-center mb-4">Contact Us</h2>
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <form>
+          <input type="text" class="form-control mb-3" placeholder="Name" required>
+          <input type="email" class="form-control mb-3" placeholder="Email" required>
+          <textarea class="form-control mb-3" rows="4" placeholder="Message" required></textarea>
+          <button class="btn btn-primary w-100">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 EduPower. All Rights Reserved.</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
